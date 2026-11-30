@@ -1,0 +1,27 @@
+services:
+  api:
+    build: .
+    env_file: .env
+    environment:
+      PUBLIC_DEMO: "1"
+      DEMO_ORIGIN: https://triage-demo.knailab.com
+      DB_PATH: /data/triage.db
+    ports:
+      - "127.0.0.1:18082:8080"
+    volumes:
+      - triage:/data
+    networks:
+      caddy:
+        aliases:
+          - triage-demo-api
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  triage:
+
+networks:
+  caddy:
+    external: true
+    name: budgetpalai_budgetpal
