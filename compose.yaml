@@ -1,0 +1,23 @@
+services:
+  api:
+    build: .
+    env_file: .env
+    ports:
+      - "127.0.0.1:8092:8080"
+    volumes:
+      - triage:/data
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+  worker:
+    build: .
+    profiles: ["live"]
+    env_file: .env
+    command: ["python","worker.py"]
+    volumes:
+      - triage:/data
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+volumes:
+  triage:
